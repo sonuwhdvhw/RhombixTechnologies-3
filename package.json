@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
@@ -11,7 +14,7 @@
     "seed": "node scripts/seed.js"
   },
   "dependencies": {
-    "@epubjs-react-native/core": "^1.4.7",
+
     "@hookform/resolvers": "^3.9.0",
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
