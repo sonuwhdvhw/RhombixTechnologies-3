@@ -1,6 +1,6 @@
 import React, { Suspense, useRef, lazy } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, MeshDistortMaterial, Stars } from '@react-three/drei'
+import { Float, Stars, Edges } from '@react-three/drei'
 import { motion, useInView } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import {
@@ -11,17 +11,32 @@ import * as THREE from 'three'
 import { fadeInUp, staggerContainer, staggerItem } from '@/animations/variants'
 
 // ─── 3D Scene ────────────────────────────────────────────────────────────────
-function FloatingBook({ position, color, scale = 1 }: { position: [number, number, number]; color: string; scale?: number }) {
+const bookMaterials = [
+  { color: "#C9A24B", metalness: 0.6, roughness: 0.3, emissive: "#C9A24B", emissiveIntensity: 0.15 }, // gilt gold
+  { color: "#1B8A6B", metalness: 0.3, roughness: 0.4, emissive: "#1B8A6B", emissiveIntensity: 0.1 },  // emerald
+  { color: "#A6304C", metalness: 0.3, roughness: 0.4, emissive: "#A6304C", emissiveIntensity: 0.1 },  // garnet
+  { color: "#3C5FA0", metalness: 0.3, roughness: 0.4, emissive: "#3C5FA0", emissiveIntensity: 0.1 },  // sapphire
+]
+
+function FloatingBook({ position, index, scale = 1 }: { position: [number, number, number]; index: number; scale?: number }) {
   const mesh = useRef<THREE.Mesh>(null!)
   useFrame((state) => {
     mesh.current.rotation.y = state.clock.elapsedTime * 0.3
     mesh.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.5) * 0.1
   })
+  const mat = bookMaterials[index % 4]
   return (
     <Float speed={2} rotationIntensity={0.4} floatIntensity={1.2}>
       <mesh ref={mesh} position={position} scale={scale}>
         <boxGeometry args={[0.6, 0.85, 0.12]} />
-        <MeshDistortMaterial color={color} speed={2} distort={0.15} metalness={0.4} roughness={0.3} />
+        <meshStandardMaterial
+          color={mat.color}
+          metalness={mat.metalness}
+          roughness={mat.roughness}
+          emissive={mat.emissive}
+          emissiveIntensity={mat.emissiveIntensity}
+        />
+        <Edges color="#E0C27A" lineWidth={1.5} />
       </mesh>
     </Float>
   )
@@ -30,11 +45,11 @@ function FloatingBook({ position, color, scale = 1 }: { position: [number, numbe
 function BookStack() {
   return (
     <group>
-      <FloatingBook position={[-1.8, 0.4, 0]}  color="#C9A24B" scale={1.1} />
-      <FloatingBook position={[0, 0.8, -0.5]}   color="#1B8A6B" scale={1.3} />
-      <FloatingBook position={[1.8, 0.2, 0.3]}  color="#A6304C" scale={0.95} />
-      <FloatingBook position={[-0.9, -0.8, 0.8]} color="#3C5FA0" scale={0.85} />
-      <FloatingBook position={[0.9, -0.6, -0.3]} color="#6B2F8C" scale={1.0} />
+      <FloatingBook position={[-1.8,  0.4,  0.0]} index={0} scale={1.1} />
+      <FloatingBook position={[ 0.0,  0.8, -0.5]} index={1} scale={1.3} />
+      <FloatingBook position={[ 1.8,  0.2,  0.3]} index={2} scale={0.95} />
+      <FloatingBook position={[-0.9, -0.8,  0.8]} index={3} scale={0.85} />
+      <FloatingBook position={[ 0.9, -0.6, -0.3]} index={0} scale={1.0} />
     </group>
   )
 }
@@ -42,9 +57,10 @@ function BookStack() {
 function Scene() {
   return (
     <>
-      <ambientLight intensity={0.25} />
-      <pointLight position={[5, 5, 5]}   intensity={1.8} color="#C9A24B" />
-      <pointLight position={[-5, -3, -5]} intensity={1.0} color="#1B8A6B" />
+      <ambientLight intensity={0.6} color="#FFF4E0" />
+      <directionalLight position={[5, 8, 5]} intensity={1.8} color="#FFE9B8" />
+      <pointLight position={[-4, 2, 3]} intensity={1.2} color="#C9A24B" />
+      <pointLight position={[4, -2, -3]} intensity={0.8} color="#3C5FA0" />
       <Stars radius={80} depth={50} count={3000} factor={3} fade speed={0.8} />
       <BookStack />
     </>
