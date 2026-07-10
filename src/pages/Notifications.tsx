@@ -9,25 +9,25 @@ import { formatDistance } from 'date-fns'
 import type { NotificationType } from '@/types'
 
 const notifIcon: Record<NotificationType, React.ReactNode> = {
-  borrow_approved:    <BookMarked size={16} style={{ color: '#7295d4' }} />,
-  borrow_rejected:    <BookMarked size={16} style={{ color: '#e07090' }} />,
+  borrow_issued:      <BookMarked size={16} style={{ color: '#7295d4' }} />,
+  return_confirmed:   <RotateCcw size={16} style={{ color: '#2aab87' }} />,
   due_reminder:       <Bell      size={16} style={{ color: '#C9A24B' }} />,
+  due_extended:       <Bell      size={16} style={{ color: '#7295d4' }} />,
   overdue_alert:      <AlertTriangle size={16} style={{ color: '#e07090' }} />,
   fine_added:         <DollarSign size={16} style={{ color: '#e07090' }} />,
   fine_waived:        <DollarSign size={16} style={{ color: '#2aab87' }} />,
   wishlist_available: <Heart    size={16} style={{ color: '#e07090' }} />,
-  return_confirmed:   <RotateCcw size={16} style={{ color: '#2aab87' }} />,
 }
 
 const notifBg: Record<NotificationType, React.CSSProperties> = {
-  borrow_approved:    { background: 'rgba(60,95,160,0.15)' },
-  borrow_rejected:    { background: 'rgba(166,48,76,0.15)' },
+  borrow_issued:      { background: 'rgba(60,95,160,0.15)' },
+  return_confirmed:   { background: 'rgba(27,138,107,0.15)' },
   due_reminder:       { background: 'rgba(201,162,75,0.12)' },
+  due_extended:       { background: 'rgba(60,95,160,0.12)' },
   overdue_alert:      { background: 'rgba(166,48,76,0.15)' },
   fine_added:         { background: 'rgba(166,48,76,0.15)' },
   fine_waived:        { background: 'rgba(27,138,107,0.15)' },
   wishlist_available: { background: 'rgba(166,48,76,0.12)' },
-  return_confirmed:   { background: 'rgba(27,138,107,0.15)' },
 }
 
 export const Notifications: React.FC = () => {
