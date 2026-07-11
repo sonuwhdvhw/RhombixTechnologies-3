@@ -151,16 +151,7 @@ export const Auth: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Demo hint */}
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
-          className="mt-5 p-4 rounded-xl text-center text-xs"
-          style={{ background: 'rgba(201,162,75,0.06)', border: '1px solid rgba(201,162,75,0.14)' }}>
-          <p style={{ color: 'var(--text-muted)' }}>
-            <span className="font-semibold" style={{ color: '#C9A24B' }}>Admin:</span> admin@libraverse.com / password123
-            <br />
-            <span className="font-semibold" style={{ color: '#1B8A6B' }}>Member:</span> member@libraverse.com / password123
-          </p>
-        </motion.div>
+
       </motion.div>
     </div>
   )
