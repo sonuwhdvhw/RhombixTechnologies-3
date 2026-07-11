@@ -77,8 +77,8 @@ export const Auth: React.FC = () => {
             style={{ letterSpacing: '-0.03em' }}>
             LibraVerse
           </motion.h1>
-          <motion.p variants={staggerItem} className="text-sm" style={{ color: 'var(--text-muted)' }}>
-            The Illuminated Library
+          <motion.p variants={staggerItem} className="text-sm" style={{ color: 'var(--ink-muted)' }}>
+            Every Book, Open to You
           </motion.p>
         </motion.div>
 

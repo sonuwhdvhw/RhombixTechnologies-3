@@ -12,7 +12,7 @@
 
 ## ✨ What is LibraVerse?
 
-LibraVerse is a full-stack library management platform with a premium dark glassmorphism UI, instant book issuing, global real-world book search, free legal downloads, and a live admin dashboard. Every screen is animated, responsive, and connected to a real Supabase backend.
+LibraVerse is a full-stack library management platform with a clean **Open Stacks** light theme, instant book issuing, global real-world book search, free legal downloads, and a live admin dashboard. Every screen is animated, responsive, and connected to a real Supabase backend.
 
 ---
 
@@ -44,14 +44,14 @@ LibraVerse is a full-stack library management platform with a premium dark glass
 | **Fine Management** | Waive or mark fines as paid |
 | **Book Catalog CRUD** | Add/edit/delete books with cover URL, genre, ISBN, copies |
 
-### Design System
-- Deep ink backgrounds (`#0B0D14`, `#14171F`) with gilt→jewel-tone gradient accents
-- Glassmorphism cards — `backdrop-blur`, soft borders, glow on hover
-- Genre-color system: every book genre has its own gradient, glow, and badge color
+### Design System — Open Stacks
+- Light paper backgrounds (`#FAF7F2`, `#FFFFFF`) with anchor-plum + 5-accent signature palette
+- Glassmorphism cards — `backdrop-blur`, soft borders, subtle shadow on hover
+- Genre-color system: every book genre has its own accent color, glow, and badge
 - Framer Motion page transitions, stagger animations, AnimatePresence
 - Shimmer skeleton loaders, animated empty states with floating SVG
-- Mobile bottom nav + desktop sidebar, fully responsive
-- Light/dark theme toggle with persistence
+- Mobile bottom nav + desktop spine-shelf sidebar, fully responsive
+- Spine-shelf sidebar: active item filled with `--anchor-plum`, per-section accent edge highlight
 
 ---
 
@@ -264,7 +264,7 @@ All tables use Row Level Security. Members only see their own data. The `is_admi
 
 ---
 
-## 🎨 Genre Color System
+## 🎨 Genre Color System — Open Stacks Palette
 
 Every genre has a dedicated color token in `src/lib/constants.ts`:
 
@@ -279,16 +279,18 @@ Used consistently on BookCard covers, BookDetail, Discover cards, and admin tabl
 
 | Genre | Color |
 |---|---|
-| Fiction | Sapphire `#3C5FA0` |
-| Sci-Fi | Emerald `#1B8A6B` |
-| Fantasy | Gilt `#C9A24B` |
-| Mystery | Garnet `#A6304C` |
-| Horror | Deep Garnet `#6B1A36` |
-| Romance | Plum `#6B2F8C` |
-| Biography | Emerald `#1B8A6B` |
-| History | Gilt `#C9A24B` |
-| Self-Help | Sapphire `#3C5FA0` |
-| Science | Emerald `#1B8A6B` |
+| Fiction | Cobalt `#2E5EFF` |
+| Sci-Fi | Teal `#00B8A9` |
+| Fantasy | Marigold `#FFB800` |
+| Mystery | Plum `#4A2545` |
+| Horror | Deep Plum `#4A2545` |
+| Romance | Coral `#FF5A5F` |
+| Biography | Grass `#3DAA5C` |
+| History | Marigold `#FFB800` |
+| Self-Help | Cobalt `#2E5EFF` |
+| Science | Teal `#00B8A9` |
+| Poetry | Coral `#FF5A5F` |
+| Philosophy | Plum `#4A2545` |
 
 ---
 
