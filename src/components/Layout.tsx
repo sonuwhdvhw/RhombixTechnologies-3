@@ -29,11 +29,11 @@ export const Layout: React.FC = () => {
   )?.[1] || 'LibraVerse'
 
   return (
-    <div className="flex min-h-screen relative overflow-hidden" style={{ background: 'var(--ink-950)' }}>
-      {/* Background orbs — gilt + jewel tones */}
-      <div className="orb w-[500px] h-[500px] top-0 -left-32 -translate-y-1/2" style={{ background: 'rgba(201,162,75,0.16)' }} />
-      <div className="orb w-[400px] h-[400px] bottom-0 right-0 translate-x-1/3 translate-y-1/3" style={{ background: 'rgba(27,138,107,0.16)' }} />
-      <div className="orb w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ background: 'rgba(60,95,160,0.16)' }} />
+    <div className="flex min-h-screen relative overflow-hidden" style={{ background: 'var(--paper-50)' }}>
+      {/* Background orbs — soft accent tones */}
+      <div className="orb w-[500px] h-[500px] top-0 -left-32 -translate-y-1/2" style={{ background: 'rgba(74,37,69,0.12)' }} />
+      <div className="orb w-[400px] h-[400px] bottom-0 right-0 translate-x-1/3 translate-y-1/3" style={{ background: 'rgba(0,184,169,0.12)' }} />
+      <div className="orb w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ background: 'rgba(46,94,255,0.08)' }} />
 
       {/* Desktop Sidebar */}
       <Sidebar />

@@ -120,8 +120,7 @@ export const BookCard: React.FC<BookCardProps> = ({
       variants={staggerItem}
       className="glass-card overflow-hidden group cursor-pointer transition-all duration-300
         hover:shadow-card-hover hover:-translate-y-1"
-      style={{ '--gilt-border-hover': 'rgba(201,162,75,0.28)' } as React.CSSProperties}
-      onMouseEnter={e => (e.currentTarget.style.borderColor = 'rgba(201,162,75,0.28)')}
+      onMouseEnter={e => (e.currentTarget.style.borderColor = genre.primary + '55')}
       onMouseLeave={e => (e.currentTarget.style.borderColor = '')}
     >
       <Link to={`/books/${book.id}`} className="block">

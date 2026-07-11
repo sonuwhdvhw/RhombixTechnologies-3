@@ -30,7 +30,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null
 }
 
-const PIE_COLORS = ['#C9A24B', '#1B8A6B', '#3C5FA0', '#A6304C', '#6B2F8C', '#E0C27A', '#2aab87']
+const PIE_COLORS = ['#2E5EFF', '#00B8A9', '#FFB800', '#FF5A5F', '#4A2545', '#3DAA5C', '#6B3A63']
 
 export const Analytics: React.FC = () => {
   const [stats, setStats] = useState<DashboardStats | null>(null)
@@ -81,10 +81,10 @@ export const Analytics: React.FC = () => {
           Array.from({ length: 4 }).map((_, i) => <StatCardSkeleton key={i} />)
         ) : stats ? (
           <>
-            <StatCard title="Total Books" value={stats.totalBooks} icon={<BookOpen size={20} />} iconColor="text-gilt-300" />
-            <StatCard title="Total Members" value={stats.totalMembers} icon={<Users size={20} />} iconColor="text-emerald-400" />
-            <StatCard title="Active Borrows" value={stats.activeBorrows} icon={<BookMarked size={20} />} iconColor="text-sapphire-400" />
-            <StatCard title="Overdue" value={stats.overdueCount} icon={<AlertTriangle size={20} />} iconColor="text-garnet-400" />
+            <StatCard title="Total Books" value={stats.totalBooks} icon={<BookOpen size={20} />} iconColor="text-cobalt-500" />
+            <StatCard title="Total Members" value={stats.totalMembers} icon={<Users size={20} />} iconColor="text-teal-500" />
+            <StatCard title="Active Borrows" value={stats.activeBorrows} icon={<BookMarked size={20} />} iconColor="text-marigold-500" />
+            <StatCard title="Overdue" value={stats.overdueCount} icon={<AlertTriangle size={20} />} iconColor="text-coral-500" />
           </>
         ) : null}
       </motion.div>
@@ -98,23 +98,21 @@ export const Analytics: React.FC = () => {
               <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Borrowing Trends</h3>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Last 30 days</p>
             </div>
-            <TrendingUp size={18} style={{ color: '#C9A24B' }} />
+            <TrendingUp size={18} style={{ color: '#4A2545' }} />
           </div>
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={trends}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(201,162,75,0.06)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,37,69,0.06)" />
               <XAxis
                 dataKey="date"
-                tick={{ fill: 'var(--text-muted)', fontSize: 10 }}
+                tick={{ fill: 'var(--ink-muted)', fontSize: 10 }}
                 tickFormatter={(d) => format(new Date(d + 'T00:00:00'), 'MMM d')}
-                axisLine={false}
-                tickLine={false}
-                interval={4}
+                axisLine={false} tickLine={false} interval={4}
               />
-              <YAxis tick={{ fill: 'var(--text-muted)', fontSize: 10 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: 'var(--ink-muted)', fontSize: 10 }} axisLine={false} tickLine={false} />
               <Tooltip content={<CustomTooltip />} />
-              <Line type="monotone" dataKey="borrows" stroke="#C9A24B" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} name="Borrows" />
-              <Line type="monotone" dataKey="returns" stroke="#1B8A6B" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} name="Returns" />
+              <Line type="monotone" dataKey="borrows" stroke="#2E5EFF" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} name="Borrows" />
+              <Line type="monotone" dataKey="returns" stroke="#00B8A9" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} name="Returns" />
             </LineChart>
           </ResponsiveContainer>
         </motion.div>
@@ -152,7 +150,7 @@ export const Analytics: React.FC = () => {
                       return (
                         <div className="glass-card px-3 py-2 text-xs">
                           <p className="font-semibold" style={{ color: 'var(--text-primary)' }}>{payload[0].name}</p>
-                          <p style={{ color: '#C9A24B' }}>{payload[0].value} borrows</p>
+                          <p style={{ color: '#2E5EFF' }}>{payload[0].value} borrows</p>
                         </div>
                       )
                     }
@@ -197,8 +195,8 @@ export const Analytics: React.FC = () => {
               <Tooltip content={<CustomTooltip />} />
               <defs>
                 <linearGradient id="barGradient" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#A8832C" />
-                  <stop offset="100%" stopColor="#1B8A6B" />
+                  <stop offset="0%" stopColor="#4A2545" />
+                  <stop offset="100%" stopColor="#2E5EFF" />
                 </linearGradient>
               </defs>
               <Bar dataKey="borrow_count" name="Borrows" radius={[0, 6, 6, 0]} fill="url(#barGradient)" opacity={0.9} />
@@ -223,9 +221,8 @@ export const Analytics: React.FC = () => {
                 className="flex items-center gap-4"
               >
                 <span className={`text-lg font-black w-7 text-center flex-shrink-0 ${
-                  i === 0 ? 'text-gilt-300' : i === 1 ? 'text-gilt-100' : i === 2 ? 'text-gilt-600' : ''
-                }`} style={ i >= 3 ? { color: 'var(--text-muted)' } : {}}>
-                  {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`}
+                  i === 0 ? 'text-marigold-500' : i === 1 ? 'text-cobalt-400' : i === 2 ? 'text-teal-500' : ''
+                }`} style={ i >= 3 ? { color: 'var(--ink-muted)' } : {}}>                  {i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i + 1}`}
                 </span>
                 {book.cover_url && (
                   <img src={book.cover_url} alt={book.title} className="w-8 h-12 rounded object-cover flex-shrink-0" />
@@ -235,7 +232,7 @@ export const Analytics: React.FC = () => {
                   <p className="text-xs truncate" style={{ color: 'var(--text-muted)' }}>{book.author}</p>
                 </div>
                 <div className="flex items-center gap-1.5 flex-shrink-0">
-                  <BookMarked size={13} style={{ color: '#C9A24B' }} />
+                  <BookMarked size={13} style={{ color: '#4A2545' }} />
                   <span className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{book.borrow_count}</span>
                 </div>
               </motion.div>

@@ -410,7 +410,11 @@ export const BookReader: React.FC<BookReaderProps> = ({ book, onClose }) => {
       {/* Top bar */}
       <div className={`flex items-center justify-between px-4 py-3 border-b ${border} flex-shrink-0`}>
         <div className="flex items-center gap-3 min-w-0">
-          <button onClick={onClose} className="p-2 rounded-xl hover:bg-white/10 transition-all flex-shrink-0">
+          <button onClick={onClose}
+            className="p-2 rounded-xl transition-all flex-shrink-0"
+            style={{ background: 'rgba(74,37,69,0.08)', color: 'var(--ink-text)' }}
+            onMouseEnter={e => (e.currentTarget.style.background = 'rgba(74,37,69,0.15)')}
+            onMouseLeave={e => (e.currentTarget.style.background = 'rgba(74,37,69,0.08)')}>
             <X size={18} />
           </button>
           <div className="min-w-0">
@@ -437,9 +441,9 @@ export const BookReader: React.FC<BookReaderProps> = ({ book, onClose }) => {
       </div>
 
       {/* Progress bar */}
-      <div className="h-0.5 flex-shrink-0" style={{ background: paperMode ? 'rgba(42,36,25,0.12)' : 'rgba(201,162,75,0.08)' }}>
+      <div className="h-0.5 flex-shrink-0" style={{ background: paperMode ? 'rgba(74,37,69,0.08)' : 'rgba(74,37,69,0.08)' }}>
         <motion.div className="h-full"
-          style={{ background: 'linear-gradient(90deg, #A8832C, #C9A24B, #1B8A6B)' }}
+          style={{ background: 'linear-gradient(90deg, #4A2545, #2E5EFF, #00B8A9)' }}
           animate={{ width: `${progress.pct}%` }} transition={{ duration: 0.5 }} />
       </div>
 
@@ -461,9 +465,9 @@ export const BookReader: React.FC<BookReaderProps> = ({ book, onClose }) => {
 
       {/* Bottom bar */}
       <div className={`flex items-center justify-between px-6 py-2 text-xs flex-shrink-0 border-t`}
-        style={{ color: 'var(--text-muted)', borderColor: paperMode ? 'rgba(42,36,25,0.12)' : 'rgba(201,162,75,0.08)' }}>
+        style={{ color: 'var(--ink-muted)', borderColor: paperMode ? 'rgba(74,37,69,0.10)' : 'rgba(74,37,69,0.10)' }}>
         <span>{progress.pct}% read</span>
-        {progress.pct > 0 && !book.id.startsWith('ext-') && <span style={{ color: '#C9A24B' }}>Progress saved ✓</span>}
+        {progress.pct > 0 && !book.id.startsWith('ext-') && <span style={{ color: '#4A2545' }}>Progress saved ✓</span>}
       </div>
     </motion.div>
   )

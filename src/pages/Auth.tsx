@@ -44,22 +44,21 @@ export const Auth: React.FC = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 relative overflow-hidden"
-      style={{ background: 'var(--ink-950)' }}>
-      {/* Gilt orbs */}
-      <div className="orb w-[480px] h-[480px] -top-24 -left-24" style={{ background: '#C9A24B' }} />
-      <div className="orb w-96 h-96 bottom-0 right-0 translate-x-1/3 translate-y-1/3" style={{ background: '#1B8A6B' }} />
-      <div className="orb w-64 h-64 top-1/2 right-1/4" style={{ background: '#3C5FA0' }} />
+      style={{ background: 'var(--paper-50)' }}>
+      <div className="orb w-[480px] h-[480px] -top-24 -left-24" style={{ background: '#4A2545' }} />
+      <div className="orb w-96 h-96 bottom-0 right-0 translate-x-1/3 translate-y-1/3" style={{ background: '#00B8A9' }} />
+      <div className="orb w-64 h-64 top-1/2 right-1/4" style={{ background: '#2E5EFF' }} />
 
       {/* Floating icons */}
       <motion.div animate={{ y: [0,-18,0], rotate: [-4,4,-4] }}
         transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute top-16 left-8 opacity-[0.07]">
-        <BookOpen size={80} style={{ color: '#C9A24B' }} />
+        className="absolute top-16 left-8 opacity-[0.06]">
+        <BookOpen size={80} style={{ color: '#4A2545' }} />
       </motion.div>
       <motion.div animate={{ y: [0,18,0], rotate: [4,-4,4] }}
         transition={{ duration: 11, repeat: Infinity, ease: 'easeInOut' }}
-        className="absolute bottom-16 right-8 opacity-[0.07]">
-        <Library size={96} style={{ color: '#E0C27A' }} />
+        className="absolute bottom-16 right-8 opacity-[0.06]">
+        <Library size={96} style={{ color: '#4A2545' }} />
       </motion.div>
 
       <motion.div variants={fadeInUp} initial="initial" animate="animate"
@@ -70,9 +69,9 @@ export const Auth: React.FC = () => {
           className="text-center mb-8">
           <motion.div variants={staggerItem}
             className="inline-flex items-center justify-center w-16 h-16 mb-5 rounded-2xl"
-            style={{ background: 'linear-gradient(135deg,#A8832C,#C9A24B)', boxShadow: '0 0 24px rgba(201,162,75,0.35)' }}
+            style={{ background: '#4A2545', boxShadow: '0 4px 16px rgba(74,37,69,0.25)' }}
             whileHover={{ rotate: 5, scale: 1.05 }}>
-            <Library size={28} style={{ color: '#0B0D14' }} />
+            <Library size={28} style={{ color: '#FFFFFF' }} />
           </motion.div>
           <motion.h1 variants={staggerItem} className="font-display text-5xl font-bold mb-2 gradient-text"
             style={{ letterSpacing: '-0.03em' }}>
@@ -91,9 +90,9 @@ export const Auth: React.FC = () => {
               <button key={m} type="button" onClick={() => setMode(m)}
                 className="flex-1 py-2 rounded-lg text-sm font-semibold transition-all duration-200"
                 style={{
-                  background: mode === m ? 'linear-gradient(135deg,#A8832C,#C9A24B)' : 'transparent',
-                  color: mode === m ? '#0B0D14' : 'var(--text-muted)',
-                  boxShadow: mode === m ? '0 0 12px rgba(201,162,75,0.25)' : 'none',
+                  background: mode === m ? '#4A2545' : 'transparent',
+                  color: mode === m ? '#FFFFFF' : 'var(--ink-muted)',
+                  boxShadow: mode === m ? '0 2px 8px rgba(74,37,69,0.20)' : 'none',
                 }}>
                 {m === 'signin' ? 'Sign In' : 'Sign Up'}
               </button>

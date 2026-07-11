@@ -111,10 +111,10 @@ export const Dashboard: React.FC = () => {
           Array.from({ length: 4 }).map((_, i) => <StatCardSkeleton key={i} />)
         ) : stats ? (
           <>
-            <StatCard title="Total Books" value={stats.totalBooks} icon={<BookOpen size={20} />} iconColor="text-gilt-300" trend={stats.booksAddedThisMonth} trendLabel="added this month" trendIsCount />
-            <StatCard title={isAdmin ? "Total Members" : "Books Read"} value={isAdmin ? stats.totalMembers : (user?.books_read || 0)} icon={<Users size={20} />} iconColor="text-emerald-400" />
-            <StatCard title="Active Borrows" value={stats.activeBorrows} icon={<BookMarked size={20} />} iconColor="text-sapphire-400" />
-            <StatCard title="Overdue" value={stats.overdueCount} icon={<AlertTriangle size={20} />} iconColor="text-garnet-400" />
+            <StatCard title="Total Books" value={stats.totalBooks} icon={<BookOpen size={20} />} iconColor="text-cobalt-500" trend={stats.booksAddedThisMonth} trendLabel="added this month" trendIsCount />
+            <StatCard title={isAdmin ? "Total Members" : "Books Read"} value={isAdmin ? stats.totalMembers : (user?.books_read || 0)} icon={<Users size={20} />} iconColor="text-teal-500" />
+            <StatCard title="Active Borrows" value={stats.activeBorrows} icon={<BookMarked size={20} />} iconColor="text-marigold-500" />
+            <StatCard title="Overdue" value={stats.overdueCount} icon={<AlertTriangle size={20} />} iconColor="text-coral-500" />
           </>
         ) : null}
       </motion.div>
@@ -133,20 +133,20 @@ export const Dashboard: React.FC = () => {
               <h3 className="font-bold" style={{ color: 'var(--text-primary)' }}>Borrowing Trends</h3>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Last 14 days</p>
             </div>
-            <TrendingUp size={18} style={{ color: '#C9A24B' }} />
+            <TrendingUp size={18} style={{ color: '#4A2545' }} />
           </div>
           <ResponsiveContainer width="100%" height={220}>
             <LineChart data={trends}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(201,162,75,0.06)" />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(74,37,69,0.06)" />
               <XAxis
                 dataKey="date"
-                tick={{ fill: 'var(--text-muted)', fontSize: 11 }}
+                tick={{ fill: 'var(--ink-muted)', fontSize: 11 }}
                 tickFormatter={(d) => format(new Date(d), 'MMM d')}
                 axisLine={false}
                 tickLine={false}
               />
               <YAxis
-                tick={{ fill: 'var(--text-muted)', fontSize: 11 }}
+                tick={{ fill: 'var(--ink-muted)', fontSize: 11 }}
                 axisLine={false}
                 tickLine={false}
               />
@@ -154,19 +154,19 @@ export const Dashboard: React.FC = () => {
               <Line
                 type="monotone"
                 dataKey="borrows"
-                stroke="#C9A24B"
+                stroke="#2E5EFF"
                 strokeWidth={2.5}
                 dot={false}
-                activeDot={{ r: 5, fill: '#C9A24B' }}
+                activeDot={{ r: 5, fill: '#2E5EFF' }}
                 name="Borrows"
               />
               <Line
                 type="monotone"
                 dataKey="returns"
-                stroke="#1B8A6B"
+                stroke="#00B8A9"
                 strokeWidth={2.5}
                 dot={false}
-                activeDot={{ r: 5, fill: '#1B8A6B' }}
+                activeDot={{ r: 5, fill: '#00B8A9' }}
                 name="Returns"
               />
             </LineChart>
@@ -182,8 +182,8 @@ export const Dashboard: React.FC = () => {
         >
           <motion.div variants={staggerItem} className="glass-card p-5">
             <div className="flex items-center gap-3 mb-3">
-              <div className="p-2 rounded-xl" style={{ background: 'rgba(27,138,107,0.18)' }}>
-                <TrendingUp size={16} style={{ color: '#2aab87' }} />
+              <div className="p-2 rounded-xl" style={{ background: 'rgba(61,170,92,0.12)' }}>
+                <TrendingUp size={16} style={{ color: '#3DAA5C' }} />
               </div>
               <div>
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Books This Month</p>
@@ -193,8 +193,8 @@ export const Dashboard: React.FC = () => {
           </motion.div>
           <motion.div variants={staggerItem} className="glass-card p-5">
             <div className="flex items-center gap-3 mb-3">
-              <div className="p-2 rounded-xl" style={{ background: 'rgba(201,162,75,0.15)' }}>
-                <DollarSign size={16} style={{ color: '#C9A24B' }} />
+              <div className="p-2 rounded-xl" style={{ background: 'rgba(255,184,0,0.12)' }}>
+                <DollarSign size={16} style={{ color: '#CC9200' }} />
               </div>
               <div>
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>Pending Fines</p>
@@ -226,9 +226,9 @@ export const Dashboard: React.FC = () => {
           <Link
             to={isAdmin ? '/issued' : '/my-borrows'}
             className="flex items-center gap-1 text-sm font-medium transition-colors"
-            style={{ color: '#C9A24B' }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#E0C27A')}
-            onMouseLeave={e => (e.currentTarget.style.color = '#C9A24B')}
+            style={{ color: '#2E5EFF' }}
+            onMouseEnter={e => (e.currentTarget.style.color = '#1A3FCC')}
+            onMouseLeave={e => (e.currentTarget.style.color = '#2E5EFF')}
           >
             View all <ArrowRight size={14} />
           </Link>
@@ -249,12 +249,12 @@ export const Dashboard: React.FC = () => {
                 onMouseLeave={e => (e.currentTarget.style.background = 'rgba(201,162,75,0.03)')}
               >
                 <div className="w-10 h-14 rounded-lg overflow-hidden flex-shrink-0"
-                  style={{ background: 'var(--ink-800)' }}>
+                  style={{ background: 'var(--paper-200)' }}>
                   {record.book?.cover_url ? (
                     <img src={record.book.cover_url} alt={record.book.title} className="w-full h-full object-cover" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
-                      <BookOpen size={14} style={{ color: '#C9A24B' }} />
+                      <BookOpen size={14} style={{ color: '#4A2545' }} />
                     </div>
                   )}
                 </div>
@@ -269,10 +269,10 @@ export const Dashboard: React.FC = () => {
                 </div>
                 <span className={`badge border text-xs font-semibold flex-shrink-0 ${
                   {
-                    issued: 'bg-sapphire-500/20 text-sapphire-300 border-sapphire-500/30',
-                    returned: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
-                    overdue: 'bg-garnet-500/20 text-garnet-300 border-garnet-500/30',
-                  }[record.status] || 'bg-gilt-500/20 text-gilt-300 border-gilt-500/30'
+                    issued: 'bg-cobalt-500/15 text-cobalt-600 border-cobalt-500/25',
+                    returned: 'bg-grass-500/15 text-grass-600 border-grass-500/25',
+                    overdue: 'bg-coral-500/15 text-coral-600 border-coral-500/25',
+                  }[record.status] || 'bg-plum-600/15 text-plum-600 border-plum-500/25'
                 }`}>
                   {record.status}
                 </span>
